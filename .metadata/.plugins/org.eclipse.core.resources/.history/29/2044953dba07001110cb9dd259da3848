@@ -1,0 +1,33 @@
+package com.example.ems.service;
+
+import com.example.ems.model.UserRegister;
+import com.example.ems.repository.UserRepository;
+
+public class RegisterService {
+
+    private UserRepository userRepository = new UserRepository();
+
+    public void register(String username, String password) {
+
+        if (username == null || password == null ||
+            username.isBlank() || password.isBlank()) {
+            System.out.println("Username and password cannot be empty");
+            return;
+        }
+        if (!username.matches("[A-Za-z0-9_]{4,15}"))
+            throw new IllegalArgumentException("Username must be 4-15 characters (letters, numbers, underscore)");
+
+        // Password validation
+        if (password.length() < 6)
+            throw new IllegalArgumentException("Password must be at least 6 characters");
+
+        try {
+        	UserRegister user = new UserRegister(username, password);
+            userRepository.save(user);
+            System.out.println("User registered successfully.");
+        } catch (Exception e) {
+            System.out.println("Registration failed: " + e.getMessage());
+        }
+    }
+}
+

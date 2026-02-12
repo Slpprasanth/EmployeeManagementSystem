@@ -1,0 +1,29 @@
+package com.example.ems.service;
+
+import com.example.ems.model.Employee;
+import com.example.ems.repository.EmployeeRepository;
+
+import java.util.Scanner;
+
+public class EmployeeService {
+
+    private final EmployeeRepository repo = new EmployeeRepository();
+    private final Scanner sc = new Scanner(System.in);
+
+    public void addEmployee() {
+        System.out.print("Name: ");
+        String name = sc.nextLine();
+        System.out.print("Department: ");
+        String dept = sc.nextLine();
+        System.out.print("Salary: ");
+        double salary = sc.nextDouble();
+
+        Employee emp = new Employee(name, dept, salary);
+        repo.save(emp);
+        System.out.println("Employee added");
+    }
+
+    public void viewEmployees() {
+        repo.findAll().forEach(System.out::println);
+    }
+}

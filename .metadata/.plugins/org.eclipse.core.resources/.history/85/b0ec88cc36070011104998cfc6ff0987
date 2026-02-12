@@ -1,0 +1,106 @@
+package com.example.ems.service;
+
+import java.util.Scanner;
+
+import com.example.ems.model.Employee;
+import com.example.ems.repository.EmployeeRepository;
+import com.example.ems.repository.UserRepository;
+
+public class PayrollService implements PayrollOperations {
+	
+	private final UserRepository attendanceRepo = new UserRepository();
+
+	@Override
+    public double calculateSalary(Employee emp) {
+
+        int days = attendanceRepo.getAttendance(emp.getEmployeeId());
+//        if (days == 0) {
+//            System.out.println("No attendance found for this employee.");
+//            return 0;
+//        }
+        double perDaySalary = emp.getEmployeeSalary() / 30;
+
+        return perDaySalary * days;
+    }
+
+//    @Override
+//    public void generatePayslip(Employee emp) {
+//        System.out.println("----- PAYSLIP -----");
+//        System.out.println("Name: " + emp.getEmployeeName());
+//        System.out.println("Department: " + emp.getEmployeeDepartment());
+//        System.out.println("Salary: " + emp.calculateSalary());
+//        System.out.println("-------------------");
+//    }
+	@Override
+    public void processPayroll() {
+
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter Employee ID: ");
+        int id;
+
+        try {
+            id = sc.nextInt();
+        } catch (Exception e) {
+            System.out.println("Please enter valid numeric Employee ID.");
+            return;
+        }
+
+        EmployeeRepository empRepo = new EmployeeRepository();
+        Employee emp = empRepo.findById(id);
+
+        if (emp == null) {
+            System.out.println("Employee not found. Please check the ID.");
+            return;
+        }
+
+        double salary = calculateSalary(emp);
+
+        System.out.println("------ PAYSLIP ------");
+        System.out.println("Employee Name: " + emp.getEmployeeName());
+        System.out.println("Days Present: " + attendanceRepo.getAttendance(id));
+        System.out.println("Final Salary: " + salary);
+        System.out.println("---------------------");
+    }
+
+}
+
+
+//public class PayrollService {
+//
+//    private final AttendanceRepository attendanceRepo = new AttendanceRepository();
+//    private final EmployeeRepository employeeRepo = new EmployeeRepository();
+//    private final Scanner sc = new Scanner(System.in);
+//
+//    public void calculateSalary() {
+//
+//        System.out.print("Enter Employee ID: ");
+//        int empId = sc.nextInt();
+//        sc.nextLine();
+//
+//        Employee emp = employeeRepo.getEmployeeById(empId);
+//
+//        if (emp == null) {
+//            System.out.println("Employee not found.");
+//            return;
+//        }
+//
+//        System.out.print("Enter Month (1-12): ");
+//        int month = sc.nextInt();
+//
+//        System.out.print("Enter Year: ");
+//        int year = sc.nextInt();
+//        sc.nextLine();
+//
+//        int presentDays = attendanceRepo.getPresentDays(empId, month, year);
+//
+//        int totalWorkingDays = 30; // You can improve later dynamically
+//
+//        double finalSalary = (emp.getEmployeeSalary() / totalWorkingDays) * presentDays;
+//
+//        System.out.println("\n----- Salary Details -----");
+//        System.out.println("Employee Name: " + emp.getEmployeeName());
+//        System.out.println("Monthly Salary: " + emp.getEmployeeSalary());
+//        System.out.println("Present Days: " + presentDays);
+//        System.out.println("Final Salary: " + finalSalary);
+//    }
+//}

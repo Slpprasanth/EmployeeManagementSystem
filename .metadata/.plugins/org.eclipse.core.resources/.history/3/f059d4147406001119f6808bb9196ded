@@ -1,0 +1,7 @@
+package com.example.ems.util;
+
+public class DatabaseConnection {
+    public static void connect() {
+        System.out.println("Database connected (mock)");
+    }
+}

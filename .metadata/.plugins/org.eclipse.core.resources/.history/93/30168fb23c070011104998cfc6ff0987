@@ -1,0 +1,10 @@
+package com.example.ems.model;
+
+public class ContractEmployee extends Employee {
+
+    public ContractEmployee(String name, String dept, double salary) {
+        super(name, dept, salary, "CONTRACT");
+    }
+
+}
+

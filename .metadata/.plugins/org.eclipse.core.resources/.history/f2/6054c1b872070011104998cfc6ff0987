@@ -1,0 +1,50 @@
+package com.example.ems.model;
+
+public class FullTimeEmployee extends Employee {
+
+    private boolean usesCab;
+    private boolean bonusEligible;
+
+    public FullTimeEmployee(String name, String dept, double salary) {
+        super(name, dept, salary, "FULL_TIME");
+        this.usesCab = false; // default
+        this.bonusEligible = false;
+    }
+
+    @Override
+    public double calculateSalary(int daysPresent) {
+
+        double basic = getEmployeeSalary();
+        double perDay = basic / 30;
+
+        // Allowances
+        double hra = basic * 0.20;
+        double internet = 2000;
+        double cabAllowance = usesCab ? 0 : 5500;
+
+        // Paid leave logic
+        int paidLeave = 2;
+        int totalWorkingDays = 30;
+        int absentDays = totalWorkingDays - daysPresent;
+
+        double lop = 0;
+        if (absentDays > paidLeave) {
+            int lopDays = absentDays - paidLeave;
+            lop = perDay * lopDays;
+        }
+
+        // PF deduction
+        double pf = basic * 0.12;
+
+        // Bonus
+        double bonus = bonusEligible ? 50000 : 0;
+
+        double gross = basic + hra + internet + cabAllowance + bonus;
+
+        return gross - pf - lop;
+    }
+}
+
+
+
+

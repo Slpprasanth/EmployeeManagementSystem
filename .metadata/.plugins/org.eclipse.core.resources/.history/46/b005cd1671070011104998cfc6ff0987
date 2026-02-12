@@ -1,0 +1,42 @@
+package com.example.ems.model;
+
+public class FullTimeEmployee extends Employee {
+
+    private int leavesTaken; // leaves in current month
+
+    public FullTimeEmployee(String name, String dept, double salary, int leavesTaken) {
+        super(name, dept, salary, "FULL_TIME");
+        this.leavesTaken = leavesTaken;
+    }
+
+    @Override
+    public double calculateSalary(int daysPresent) {
+
+        double basic = getEmployeeSalary();
+
+        // Allowances
+        double hra = basic * 0.20;          // 20% HRA
+        double internet = 1000;             // Fixed internet allowance
+
+        // PF Deduction (12% of basic)
+        double pf = basic * 0.12;
+
+        // Leave Policy
+        int allowedLeaves = 2;
+        double perDaySalary = basic / 30;
+
+        double lop = 0;
+        if (leavesTaken > allowedLeaves) {
+            int extraLeaves = leavesTaken - allowedLeaves;
+            lop = extraLeaves * perDaySalary;
+        }
+
+        double gross = basic + hra + internet;
+        double finalSalary = gross - pf - lop;
+
+        return finalSalary;
+    }
+}
+
+
+

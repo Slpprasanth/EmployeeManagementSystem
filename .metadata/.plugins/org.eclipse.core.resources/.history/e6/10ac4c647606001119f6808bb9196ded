@@ -1,0 +1,18 @@
+package com.example.ems.repository;
+
+import com.example.ems.model.Employee;
+import java.util.ArrayList;
+import java.util.List;
+
+public class EmployeeRepository {
+
+    private static final List<Employee> employees = new ArrayList<>();
+
+    public void save(Employee emp) {
+        employees.add(emp);
+    }
+
+    public List<Employee> findAll() {
+        return employees;
+    }
+}

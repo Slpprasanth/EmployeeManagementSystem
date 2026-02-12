@@ -1,0 +1,10 @@
+package com.example.ems.service;
+
+import com.example.ems.model.Employee;
+
+public interface PayrollOperations {
+
+    void calculateSalary(Employee emp);
+    void processPayroll();
+}
+

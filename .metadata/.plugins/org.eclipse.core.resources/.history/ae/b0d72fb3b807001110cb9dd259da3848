@@ -1,0 +1,27 @@
+package com.example.ems.service;
+
+import com.example.ems.model.UserRegister;
+import com.example.ems.repository.UserRepository;
+
+public class RegisterService {
+
+    private UserRepository userRepository = new UserRepository();
+
+    public void register(String username, String password) {
+
+        if (username == null || password == null ||
+            username.isBlank() || password.isBlank()) {
+            System.out.println("Username and password cannot be empty");
+            return;
+        }
+
+        try {
+        	UserRegister user = new UserRegister(username, password);
+            userRepository.save(user);
+            System.out.println("User registered successfully.");
+        } catch (Exception e) {
+            System.out.println("Registration failed: " + e.getMessage());
+        }
+    }
+}
+

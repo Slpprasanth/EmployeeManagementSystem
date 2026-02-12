@@ -1,0 +1,79 @@
+package com.example.ems.service;
+
+import java.time.LocalDate;
+import java.util.InputMismatchException;
+import java.util.Scanner;
+
+import com.example.ems.repository.EmployeeRepository;
+import com.example.ems.repository.UserRepository;
+
+public class AttendanceService {
+
+	private final EmployeeRepository employeeRepo = new EmployeeRepository();
+    private final UserRepository repo = new UserRepository();
+    private final Scanner sc = new Scanner(System.in);
+
+    public void markEmployeeAttendance() {
+
+        int empId;
+
+        while (true) {
+            System.out.print("Enter Employee ID: ");
+            try {
+                empId = sc.nextInt();
+                sc.nextLine();
+
+                if (empId <= 0) {
+                    System.out.println("Invalid employee ID.");
+                } else {
+                    break;
+                }
+
+            } catch (InputMismatchException e) {
+                System.out.println("Employee ID must be a number.");
+                sc.nextLine();
+            }
+        }
+
+        String status;
+        while (true) {
+        	System.out.println("----------------------------");
+            System.out.println("Select Status: ");
+            System.out.println("	1.Present");
+            System.out.println("	2.Absent");
+            System.out.println("-----------------------------");
+            System.out.print("Choose option: ");
+            
+            String choice = sc.nextLine().trim();
+            
+            switch (choice) {
+	            case "1" -> {
+	            	status = "Present";
+	                break;
+	            }
+	            case "2" -> {
+	            	status = "Absent";
+	                break;
+	            }
+	            default -> {
+                    System.out.println("Invalid option. Please select 1, 2 or 3.");
+                    continue;
+                }
+            }
+            break;
+        }
+
+        try {
+        	EmployeeRepository empRepo = new EmployeeRepository();
+
+        	if (!empRepo.existsById(empId)) {
+        	    System.out.println("Employee ID not found. Please check the ID.");
+        	    return;
+        	}
+            repo.markAttendance(empId, LocalDate.now(), status);
+        } catch (Exception e) {
+            System.out.println("Failed to mark attendance."+e.getMessage());
+        }
+    }
+}
+

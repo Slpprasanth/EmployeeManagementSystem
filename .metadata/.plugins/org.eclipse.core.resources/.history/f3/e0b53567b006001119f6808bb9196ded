@@ -1,0 +1,17 @@
+package com.example.ems;
+
+import java.util.Scanner;
+
+import com.example.ems.controller.MainMenu;
+
+/**
+ * Hello world!
+ */
+public class App {
+    public static final Scanner SCANNER = new Scanner(System.in);
+
+    public static void main(String[] args) {
+        new MainMenu();
+    }
+}
+

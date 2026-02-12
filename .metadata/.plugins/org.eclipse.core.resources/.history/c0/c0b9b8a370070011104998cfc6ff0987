@@ -1,0 +1,16 @@
+package com.example.ems.model;
+
+public class FullTimeEmployee extends Employee {
+
+    public FullTimeEmployee(String name, String dept, double salary) {
+        super(name, dept, salary, "FULL_TIME");
+    }
+
+    @Override
+    public double calculateSalary(int daysPresent) {
+        double perDay = getEmployeeSalary() / 30;
+        return perDay * daysPresent;
+    }
+}
+
+

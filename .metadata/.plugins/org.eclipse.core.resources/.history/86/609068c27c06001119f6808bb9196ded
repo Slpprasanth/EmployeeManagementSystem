@@ -1,0 +1,38 @@
+package com.example.ems.controller;
+
+import com.example.ems.service.*;
+import java.util.Scanner;
+
+public class MainMenu {
+
+    private final LoginService loginService = new LoginService();
+    private final EmployeeService employeeService = new EmployeeService();
+    private final PayrollService payrollService = new PayrollService();
+    private final AttendanceService attendanceService = new AttendanceService();
+
+    public void start() {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Username: ");
+        String user = sc.nextLine();
+        System.out.print("Password: ");
+        String pass = sc.nextLine();
+
+        if (loginService.login(user, pass)) {
+            int choice;
+            do {
+                System.out.println("\n1.Add Employee  \n2.View Employees  \n3.Payroll  \n4.Attendance  \n0.Exit");
+                choice = sc.nextInt();
+
+                switch (choice) {
+                    case 1 -> employeeService.addEmployee();
+                    case 2 -> employeeService.viewEmployees();
+                    case 3 -> payrollService.calculateSalary();
+                    case 4 -> attendanceService.markAttendance();
+                }
+            } while (choice != 0);
+        } else {
+            System.out.println("Invalid credentials");
+        }
+    }
+}

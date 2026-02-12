@@ -1,0 +1,8 @@
+package com.example.ems.service;
+
+public class AttendanceService {
+
+    public void markAttendance() {
+        System.out.println("Attendance marked successfully");
+    }
+}

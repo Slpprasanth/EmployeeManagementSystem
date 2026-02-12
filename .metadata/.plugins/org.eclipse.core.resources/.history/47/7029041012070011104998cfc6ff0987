@@ -1,0 +1,157 @@
+package com.example.ems.controller;
+
+import com.example.ems.repository.UserRepository;
+import com.example.ems.service.*;
+
+import java.util.InputMismatchException;
+import java.util.Scanner;
+
+public class MainMenu {
+
+    private final LoginService loginService = new LoginService();
+    private final EmployeeService employeeService = new EmployeeService();
+    private final PayrollService payrollService = new PayrollService();
+    private final AttendanceService attendanceService = new AttendanceService();
+    private final RegisterService registerService = new RegisterService();
+    private final UserRepository userRepository = new UserRepository();
+
+    
+    public void start() {
+    	userRepository.createTableIfNotExists();
+        Scanner sc = new Scanner(System.in);
+        int opt;
+
+        do {
+            System.out.println("\n1. Login\n2. Register\n3. Exit");
+            System.out.print("Choose option: ");
+
+            try {
+                opt = sc.nextInt();
+                sc.nextLine();
+
+                switch (opt) {
+
+                    case 1 -> {
+                        System.out.print("Username: ");
+                        String user = sc.nextLine();
+
+                        System.out.print("Password: ");
+                        String pass = sc.nextLine(); 
+                        	
+                        if (loginService.login(user, pass)) {
+                            int choice;
+                            do {
+                                System.out.println("\n1.Employee Management \n2.Attendance Tracking \n3.Payroll Processing \n0.Exit");
+                                System.out.print("Choose option: ");
+
+                                try {
+                                    choice = sc.nextInt();
+                                    sc.nextLine();
+                                    switch(choice) {
+                                    	case 1->{
+                                    		do {
+                                    		System.out.println("\\n1.Add Employee \\n2.View Employees \\n3.Update Employee \\n4.Delete Employee");
+                                    		System.out.print("Choose option: ");
+                                    		try {
+                                    			choice = sc.nextInt();
+                                    			sc.nextLine();
+                                    			switch (choice) {
+	                                                case 1 -> employeeService.addEmployee();
+	                                                case 2 -> employeeService.viewEmployees();
+	                                                case 3 -> employeeService.updateEmployeeData();
+	                                                case 4 -> employeeService.deleteEmployee();
+	                                                case 0 -> System.out.println("Logging out...");
+	                                                default -> System.out.println("Select a valid option!");
+                                    			}
+                                    		  }catch(InputMismatchException e) {
+                                                  System.out.println("Please enter numbers only.");
+                                                  sc.nextLine();
+                                                  choice = -1;
+                                    		 }
+                                    		
+                                    		}while(choice!=0);
+                                    	}
+                                    	case 2 -> attendanceService.markAttendance();
+                                    	case 3 -> payrollService.calculateSalary();
+                                    	case 0 -> System.out.println("Logging out...");
+                                    	default -> System.out.println("Select a valid option!");
+
+                                   }
+
+                                } catch (InputMismatchException e) {
+                                    System.out.println("Please enter numbers only.");
+                                    sc.nextLine();
+                                    choice = -1;
+                                }
+
+                            } while (choice != 0);
+                        }else {
+                            System.out.println("Invalid username or password.");
+                            continue;
+                        }
+                    }
+
+                    case 2 -> {
+                        System.out.print("Username: ");
+                        String user = sc.nextLine();
+
+                        System.out.print("Password: ");
+                        String pass = sc.nextLine();
+
+                        registerService.register(user, pass);
+                    }
+
+                    case 3 -> {
+                        System.out.println("Exiting application...");
+                        break;
+                    }
+
+                    default -> System.out.println("Select a valid option!");
+                }
+
+            } catch (InputMismatchException e) {
+                System.out.println("Please enter a valid numeric option.");
+                sc.nextLine();
+                opt = -1;
+            }
+
+        } while (opt != 3);
+    }
+}
+
+//        System.out.print("Username: ");
+//        String user = sc.nextLine();
+//        System.out.print("Password: ");
+//        String pass = sc.nextLine();
+//
+//        if (loginService.login(user, pass)) {
+//            int choice;
+//            do {
+//                System.out.println("\n1.Add Employee  \n2.View Employees  \n3.Payroll  \n4.Attendance  \n0.Exit");
+//                choice = sc.nextInt();
+//
+//                switch (choice) {
+//                    case 1 -> employeeService.addEmployee();
+//                    case 2 -> employeeService.viewEmployees();
+//                    case 3 -> payrollService.calculateSalary();
+//                    case 4 -> attendanceService.markAttendance();
+//                }
+//            } while (choice != 0);
+//        } else {
+//            System.out.println("Invalid credentials");
+//            registerService.register(user,pass);
+//            
+//        }
+
+//switch (choice) {
+//case 1 -> employeeService.addEmployee();
+//case 2 -> employeeService.viewEmployees();
+//case 3 -> employeeService.updateEmployeeData();
+//case 4 -> employeeService.deleteEmployee();
+//case 5 -> payrollService.calculateSalary();
+//case 6 -> attendanceService.markAttendance();
+//case 0 -> System.out.println("Logging out...");
+//default -> System.out.println("Select a valid option!");
+//}
+
+

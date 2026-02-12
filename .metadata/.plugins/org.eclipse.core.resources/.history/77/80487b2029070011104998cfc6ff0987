@@ -1,0 +1,17 @@
+package com.example.ems.service;
+
+import java.util.Scanner;
+
+public class PayrollService {
+
+    public void calculateSalary() {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Base Salary: ");
+        double base = sc.nextDouble();
+
+        double hra = base * 0.2;
+        double tax = base * 0.1;
+
+        System.out.println("Net Salary: " + (base + hra - tax));
+    }
+}

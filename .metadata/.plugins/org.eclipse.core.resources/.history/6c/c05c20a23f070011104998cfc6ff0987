@@ -1,0 +1,17 @@
+package com.example.ems.model;
+
+public class ContractEmployee extends Employee {
+
+    public ContractEmployee(String name, String dept, double salary) {
+        super(name, dept, salary);
+    }
+
+    @Override
+    public double calculateSalary(int daysPresent) {
+        double perDay = employeeSalary / 30;
+        double total = perDay * daysPresent;
+        return total - (total * 0.10); // 10% deduction
+    }
+}
+
+

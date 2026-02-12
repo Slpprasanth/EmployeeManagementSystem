@@ -1,0 +1,20 @@
+package com.example.ems.service;
+
+import com.example.ems.model.Employee;
+
+public class PayrollService implements PayrollOperations {
+
+    @Override
+    public double calculateSalary(Employee emp) {
+        return emp.calculateSalary();  
+    }
+
+    @Override
+    public void generatePayslip(Employee emp) {
+        System.out.println("----- PAYSLIP -----");
+        System.out.println("Name: " + emp.getEmployeeName());
+        System.out.println("Department: " + emp.getEmployeeDepartment());
+        System.out.println("Salary: " + emp.calculateSalary());
+        System.out.println("-------------------");
+    }
+}
